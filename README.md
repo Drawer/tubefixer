@@ -10,8 +10,6 @@ A browser extension that lets you customize the number of videos, posts, and sho
 [![Forks][fork-badge]][members]
 [![MIT License][mit-badge]](./LICENSE)
 
-<img src="https://github.com/sapondanaisriwan/youtube-row-fixer/assets/64634605/f225e25e-c18b-4854-954d-d89560a08c12" width="100%" />
-
 </div>
 
 [star]: https://github.com/Drawer/tubefixer/stargazers
@@ -22,20 +20,10 @@ A browser extension that lets you customize the number of videos, posts, and sho
 
 ## 📑 Table of Contents
 
-- [📷 Screenshot](#-screenshot)
 - [⬇️ Installation](#️-installation)
 - [🧑‍💻 Contributing](#-contributing)
 - [©️ Credit](#️-credit)
 - [©️ License](#️-license)
-
-## 📷 Screenshot
-
-| **Before** | **After** |
-| :--------: | :-------: |
-|  ![][b1]   |  ![][a1]  |
-
-[b1]: https://i.imgur.com/COpwwUV.png
-[a1]: https://i.imgur.com/XhBk3hF.png
 
 ## ✨ Installation
 
