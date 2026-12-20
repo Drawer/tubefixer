@@ -52,3 +52,5 @@ Alternatively, you can click the "Run" button at the bottom left corner of your 
    - `tubefixer/build` for building.
 
 Feel free to reach out if you have any questions or need further assistance. We appreciate your contributions! 🚀
+
+> **Note:** `npm run zip` leaves the Firefox manifest in `build/`. Run `npm run build` again before loading `build/` in Chrome.

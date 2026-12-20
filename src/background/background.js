@@ -8,18 +8,28 @@ import {
   unregisterScripts,
 } from "./modules/utils/registered";
 
+// Reload the YouTube tabs that are already open, so the extension's scripts
+// (and any change in their state) are applied without a manual refresh.
+const reloadYouTubeTabs = async () => {
+  try {
+    const tabs = await chrome.tabs.query({ url: "*://www.youtube.com/*" });
+    await Promise.all(tabs.map((tab) => chrome.tabs.reload(tab.id)));
+  } catch (err) {
+    console.log(err);
+  }
+};
+
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   if (reason === "install") {
     await chrome.tabs.create({
       url: "https://github.com/Drawer/tubefixer",
     });
+  }
 
-    // const tabs = await chrome.tabs.query({
-    //   url: "https://www.youtube.com/*",
-    // });
-    // tabs.forEach((tab) => {
-    //   chrome.tabs.reload(tab.id);
-    // });
+  if (reason === "install" || reason === "update") {
+    // Wait until the scripts are registered, then reload the open tabs.
+    await updateRegisteredScripts();
+    await reloadYouTubeTabs();
   }
 });
 
@@ -65,7 +75,17 @@ const updateRegisteredScripts = async () => {
   }
 };
 
-chrome.storage.onChanged.addListener(updateRegisteredScripts);
+chrome.storage.onChanged.addListener(async (changes) => {
+  await updateRegisteredScripts();
+
+  // Turning the extension on or off needs a reload of the open YouTube tabs:
+  // on removes nothing from a page that was loaded while it was off, and off
+  // would leave the old layout in place.
+  const status = changes[KeyExtensionStatus];
+  if (status && (status.oldValue ?? true) !== (status.newValue ?? true)) {
+    await reloadYouTubeTabs();
+  }
+});
 
 // Restore the persisted enabled/disabled state when the service worker starts.
 updateRegisteredScripts();

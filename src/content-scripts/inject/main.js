@@ -59,6 +59,10 @@ const handleDataEvent = (obj) => {
 
   resolveSettingsReady();
   reflowLayout(data);
+
+  // Let YouTube recalculate its grid (also the "auto-adjust" breakpoints) so a
+  // changed setting is applied right away instead of at the next window resize.
+  window.dispatchEvent(new Event("resize"));
 };
 
 // Listen for the sendRowFixerData event and invoke handleDataEvent

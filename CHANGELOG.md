@@ -1,5 +1,10 @@
 ## Tubefixer (formerly YouTube Row Fixer)
 
+### v1.2.1
+- Fixed: the open YouTube tabs are now reloaded automatically after installing or updating the extension, so no manual refresh is needed.
+- Fixed: turning the extension on or off now takes effect right away (the open YouTube tabs are reloaded).
+- Fixed: changing a setting in the popup now makes YouTube recalculate its grid immediately (for example "Auto-adjust videos per row").
+
 ### v1.2.0
 - Renamed to Tubefixer with a new icon and logo.
 - Maintained fork started after the original repository became inactive.
