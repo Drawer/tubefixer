@@ -1,4 +1,12 @@
-## YouTube Row Fixer
+## Tubefixer (formerly YouTube Row Fixer)
+
+### v1.2.0
+- Renamed to Tubefixer with a new icon and logo.
+- Maintained fork started after the original repository became inactive.
+- Fixed: bring back the old size of the suggested videos on the watch page ([original #94](https://github.com/sapondanaisriwan/youtube-row-fixer/issues/94)).
+- Fixed: intermittent YouTube startup crash ([original #97](https://github.com/sapondanaisriwan/youtube-row-fixer/pull/97), by @mospira).
+- Removed donation links and links to the original store listings.
+
 
 ### v1.0.7
 - Fixed: script not working with "Shorts reel" and "Breaking news" section on the small resolution. ([#13], [#14])

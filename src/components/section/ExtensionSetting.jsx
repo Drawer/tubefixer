@@ -28,7 +28,7 @@ function ExtensionSetting() {
           />
           <ThemeSwitcher />
           <a
-            href="https://chromewebstore.google.com/detail/youtube-row-fixer/kehjfphhkfppnnjhdfhanmehkegdppho"
+            href="https://github.com/Drawer/tubefixer/stargazers"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -37,7 +37,7 @@ function ExtensionSetting() {
               color=""
               className="items-center justify-between px-3 py-7"
             >
-              <span className="text-medium">Rate the extension</span>
+              <span className="text-medium">Star on GitHub</span>
               <RxExternalLink size={16} />
             </Button>
           </a>
@@ -45,7 +45,7 @@ function ExtensionSetting() {
           <HorizontalLine />
 
           <a
-            href="https://github.com/sapondanaisriwan/youtube-row-fixer"
+            href="https://github.com/Drawer/tubefixer"
             target="_blank"
             rel="noopener noreferrer"
           >

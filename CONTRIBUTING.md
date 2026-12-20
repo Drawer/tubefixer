@@ -7,7 +7,7 @@ Thank you for considering contributing to our project! Your contributions help m
 1. **Clone the project**:
 
 ```bash
-$ git clone https://github.com/sapondanaisriwan/youtube-row-fixer.git
+$ git clone https://github.com/Drawer/tubefixer.git
 ```
 
 2. **Install dependencies**:
@@ -48,7 +48,7 @@ Alternatively, you can click the "Run" button at the bottom left corner of your 
 2. Toggle on the "Developer mode".
 3. Click on "Load unpacked" button.
 4. Select the folder
-   - `youtube-row-fixer/dist` for development.
-   - `youtube-row-fixer/build` for building.
+   - `tubefixer/dist` for development.
+   - `tubefixer/build` for building.
 
 Feel free to reach out if you have any questions or need further assistance. We appreciate your contributions! 🚀
