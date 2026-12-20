@@ -20,10 +20,20 @@ A browser extension that lets you customize the number of videos, posts, and sho
 
 ## 📑 Table of Contents
 
+- [📷 Screenshots](#-screenshots)
 - [⬇️ Installation](#️-installation)
 - [🧑‍💻 Contributing](#-contributing)
 - [©️ Credit](#️-credit)
 - [©️ License](#️-license)
+
+## 📷 Screenshots
+
+| **Before** | **After** |
+| :--------: | :-------: |
+| ![Home page before](docs/store/screenshots/1-home-before.png) | ![Home page after](docs/store/screenshots/2-home-after.png) |
+| ![Watch page before](docs/store/screenshots/3-watch-before.png) | ![Watch page after](docs/store/screenshots/4-watch-after.png) |
+
+![Settings popup](docs/store/screenshots/5-settings.png)
 
 ## ✨ Installation
 
