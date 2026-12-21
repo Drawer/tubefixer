@@ -16,10 +16,10 @@ import {
 
 function Main() {
   return (
-    <main className="overflow-auto max-h-[536px] p-3">
-      <div className="flex flex-col bg-content2 dark:bg-background">
-        <p className="bg-content1 dark:bg-background text-small font-semibold pb-2">Home page</p>
-        <div className="bg-content1 rounded-lg overflow-hidden">
+    <main>
+      <section>
+        <h2>Home page</h2>
+        <div className="card">
           <SwitchControl
             label="Hide shorts"
             storageKey={KeyHideShort}
@@ -52,24 +52,22 @@ function Main() {
             storageKey={KeyShelfItemPerRow}
             maxValue={12}
             minValue={1}
-            borderBottom={false}
           />
         </div>
-      </div>
-      <div className="flex flex-col bg-content2 dark:bg-background">
-        <p className="bg-content1 dark:bg-background text-small font-semibold pt-6 pb-2">Watch page</p>
-        <div className="bg-content1 rounded-lg overflow-hidden">
+      </section>
+      <section>
+        <h2>Watch page</h2>
+        <div className="card">
           <SwitchControl
             label="Fix suggested videos layout"
             description={"Restore thumbnail size and menu position in the sidebar"}
             storageKey={KeyFixSuggestedVideos}
-            borderBottom={false}
           />
         </div>
-      </div>
-      <div className="flex flex-col bg-content2 dark:bg-background">
-        <p className="bg-content1 dark:bg-background text-small font-semibold pt-6 pb-2">Channel page</p>
-        <div className="bg-content1 rounded-lg overflow-hidden">
+      </section>
+      <section>
+        <h2>Channel page</h2>
+        <div className="card">
           <SwitchControl
             label="Wide layout"
             storageKey={KeyChannelPageWideLayout}
@@ -83,10 +81,9 @@ function Main() {
             label="Shorts per row"
             storageKey={KeyChannelPageShelfItemPerRow}
             maxValue={15}
-            borderBottom={false}
           />
         </div>
-      </div>
+      </section>
     </main>
   );
 }

@@ -1,46 +1,36 @@
-import { Slider } from "@nextui-org/react";
+import { useState } from "react";
 import { useStorageState } from "../../hooks/useStorage";
-import HorizontalLine from "./HorizontalLine";
 
-function SliderControl({
-  label,
-  storageKey,
-  step,
-  maxValue,
-  minValue,
-  borderBottom,
-  zeroValueMessage,
-}) {
-  const [value, setValue, isLoaded] = useStorageState(storageKey);
+function SliderControl({ label, storageKey, maxValue, minValue = 1 }) {
+  const [saved, save] = useStorageState(storageKey);
+  // the value while dragging, saved when the slider is released
+  const [draft, setDraft] = useState(null);
+
+  if (saved === undefined) return null;
+
+  const value = draft ?? saved;
+  const commit = () => {
+    if (draft !== null && draft !== saved) save(draft);
+    setDraft(null);
+  };
 
   return (
-    <>
-      {isLoaded && (
-        <>
-          <div className="bg-content1 p-3">
-            <Slider
-              defaultValue={value}
-              onChangeEnd={setValue}
-              label={label}
-              step={step ?? 1}
-              maxValue={maxValue}
-              minValue={minValue ?? 1}
-              color="primary"
-              classNames={{
-                base: "max-w-md",
-                thumb: "w-5 h-5 shadow shadow-gray-500 after:bg-white",
-              }}
-            />
-            {value === 0 && zeroValueMessage && (
-              <p className="text-default-500 text-xs mt-2">
-                {zeroValueMessage}
-              </p>
-            )}
-          </div>
-          <HorizontalLine borderBottom={borderBottom} />
-        </>
-      )}
-    </>
+    <label className="row slider-row">
+      <span>{label}</span>
+      <output>{value}</output>
+      <input
+        type="range"
+        className="slider"
+        min={minValue}
+        max={maxValue}
+        value={value}
+        style={{ "--fill": (value - minValue) / (maxValue - minValue) }}
+        onChange={(event) => setDraft(Number(event.target.value))}
+        onPointerUp={commit}
+        onKeyUp={commit}
+        onBlur={commit}
+      />
+    </label>
   );
 }
 

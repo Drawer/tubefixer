@@ -19,7 +19,7 @@ const handleDataEvent = (obj) => {
   let data;
   try {
     ({ data } = JSON.parse(obj.detail));
-  } catch (error) {
+  } catch {
     return;
   }
 
@@ -184,7 +184,7 @@ const observablePromise = (proc, timeoutPromise) => {
       enumerable: false,
     });
 
-    proto.calcElementsPerRow = function (a, b) {
+    proto.calcElementsPerRow = function (a) {
       // fix for "Breaking news" section for a large resolution
       if (!responsive) {
         return a === 194 ? settings.slimItemsPerRow : settings.elementsPerRow;
@@ -269,9 +269,8 @@ const observablePromise = (proc, timeoutPromise) => {
           get() {
             return settings[prop];
           },
-          set(nv) {
-            return true;
-          },
+          // YouTube may not overwrite it during the refresh
+          set() {},
           configurable: true,
           enumerable: true,
         });

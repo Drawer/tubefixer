@@ -1,66 +1,44 @@
-import {
-  Button,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@nextui-org/react";
-import React from "react";
-import { RxGear, RxExternalLink } from "react-icons/rx";
-import SwitchControl from "../ui/SwitchControl";
+import { RxExternalLink, RxGear } from "react-icons/rx";
 import { KeyExtensionStatus } from "../../data/storage-key";
-import { ThemeSwitcher } from "./ThemeSwitcher";
-import HorizontalLine from "../ui/HorizontalLine";
+import SwitchControl, { Switch } from "../ui/SwitchControl";
 
-function ExtensionSetting() {
+function Link({ href, children }) {
   return (
-    <Popover placement="bottom" offset={8}>
-      <PopoverTrigger>
-        <div className="cursor-pointer">
-          <RxGear size={24} />
-        </div>
-      </PopoverTrigger>
-      <PopoverContent className="w-[240px] dark:border-1 dark:border-content4">
-        <div className="flex w-full flex-col">
-          <SwitchControl
-            label="Extension Enabled"
-            storageKey={KeyExtensionStatus}
-            color="success"
+    <a className="row menu-link" href={href} target="_blank" rel="noreferrer">
+      {children}
+      <RxExternalLink size={16} />
+    </a>
+  );
+}
+
+// uses the native popover, which closes on Escape and on a click outside
+function ExtensionSetting({ isDark, onThemeChange }) {
+  return (
+    <>
+      <button className="gear" popoverTarget="menu" aria-label="Settings">
+        <RxGear size={24} />
+      </button>
+      <div id="menu" popover="auto">
+        <SwitchControl
+          label="Extension Enabled"
+          storageKey={KeyExtensionStatus}
+          green
+        />
+        {isDark !== undefined && (
+          <Switch
+            label="Dark Mode"
+            checked={isDark}
+            onChange={onThemeChange}
+            green
           />
-          <ThemeSwitcher />
-          <a
-            href="https://github.com/Drawer/tubefixer/stargazers"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button
-              fullWidth
-              color=""
-              className="items-center justify-between px-3 py-7"
-            >
-              <span className="text-medium">Star on GitHub</span>
-              <RxExternalLink size={16} />
-            </Button>
-          </a>
-
-          <HorizontalLine />
-
-          <a
-            href="https://github.com/Drawer/tubefixer"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button
-              fullWidth
-              color=""
-              className="items-center justify-between px-3 py-7"
-            >
-              <span className="text-medium">Help & Feedback</span>
-              <RxExternalLink size={16} />
-            </Button>
-          </a>
-        </div>
-      </PopoverContent>
-    </Popover>
+        )}
+        <Link href="https://github.com/Drawer/tubefixer/stargazers">
+          Star on GitHub
+        </Link>
+        <hr />
+        <Link href="https://github.com/Drawer/tubefixer">Help & Feedback</Link>
+      </div>
+    </>
   );
 }
 

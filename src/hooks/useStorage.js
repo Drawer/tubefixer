@@ -1,44 +1,18 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { getStorage, setStorage } from "../utils/browserStorage";
 
+// state that is kept in the extension storage, undefined until it is loaded
 export const useStorageState = (storageKey) => {
-  const [state, setState] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  const getInitialStorageState = async () => {
-    try {
-      const savedSetting = await getStorage(storageKey);
-      if (savedSetting !== undefined) {
-        setState(savedSetting);
-      }
-    } catch (error) {
-      console.warn(error);
-    } finally {
-      setIsLoaded(true);
-    }
-  };
-
-  const updateStorage = async () => {
-    try {
-      await setStorage({ [storageKey]: state });
-    } catch (error) {
-      console.warn(error);
-    }
-  };
+  const [state, setState] = useState(undefined);
 
   useEffect(() => {
-    getInitialStorageState();
+    getStorage(storageKey).then(setState).catch(console.warn);
   }, [storageKey]);
 
-  const prevStorageState = useRef(state);
+  const update = (value) => {
+    setState(value);
+    setStorage({ [storageKey]: value }).catch(console.warn);
+  };
 
-  useEffect(() => {
-    if (prevStorageState.current !== state) {
-      updateStorage();
-    }
-
-    prevStorageState.current = state;
-  }, [storageKey, state]);
-
-  return [state, setState, isLoaded];
+  return [state, update];
 };

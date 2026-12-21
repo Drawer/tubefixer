@@ -10,7 +10,7 @@ Thank you for considering contributing to our project! Your contributions help m
 $ git clone https://github.com/Drawer/tubefixer.git
 ```
 
-2. **Install dependencies**:
+2. **Install dependencies** (needs Node.js 22.12 or newer):
 
 ```bash
 $ npm install
@@ -18,19 +18,19 @@ $ npm install
 
 ## Development
 
-To start development, run:
-
 ```bash
 $ npm run dev
 ```
 
-## Building
+This rebuilds `build/` whenever you change a file. Reload the extension in your browser to see the change.
 
-To build the project, use:
+## Building
 
 ```bash
 $ npm run build
 ```
+
+This checks the code with ESLint and writes the Chrome version to `build/`. `npm run zip` also creates the Chrome and Firefox zips in `zip/`.
 
 ## Loading Extension
 
@@ -39,10 +39,6 @@ $ npm run build
 1. Open `chrome://extensions` or `edge://extensions` in your browser.
 2. Toggle on the "Developer mode".
 3. Click on "Load unpacked" button.
-4. Select the folder
-   - `tubefixer/dist` for development.
-   - `tubefixer/build` for building.
+4. Select the `tubefixer/build` folder.
 
 Feel free to reach out if you have any questions or need further assistance. We appreciate your contributions! 🚀
-
-> **Note:** `npm run zip` leaves the Firefox manifest in `build/`. Run `npm run build` again before loading `build/` in Chrome.

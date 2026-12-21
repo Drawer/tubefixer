@@ -1,5 +1,11 @@
 ## Tubefixer (formerly YouTube Row Fixer)
 
+### v1.3.0
+- The settings popup is rebuilt without UI libraries: same look, much smaller.
+- The extension no longer exposes its files to web pages.
+- Firefox now correctly requires version 128 or newer.
+- Built with Vite; all packages are up to date.
+
 ### v1.2.2
 - "Fix suggested videos layout" is now enabled by default (your own choice is kept if you changed it before).
 

@@ -1,30 +1,23 @@
-import { NextUIProvider } from "@nextui-org/react";
-import { ThemeProvider as NextThemesProvider } from "next-themes";
-import { useEffect, useState } from "react";
-import Container from "./components/ui/Container";
-import Main from "./components/section/Main";
+import { useEffect } from "react";
 import Header from "./components/section/Header";
+import Main from "./components/section/Main";
+import { KeyExtensionTheme } from "./data/storage-key";
+import { useStorageState } from "./hooks/useStorage";
 
 function App() {
-  const [mounted, setMounted] = useState(false);
+  const [isDark, setIsDark] = useStorageState(KeyExtensionTheme);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return null;
+    if (isDark !== undefined) {
+      document.documentElement.classList.toggle("dark", isDark);
+    }
+  }, [isDark]);
 
   return (
-    <NextUIProvider>
-      <NextThemesProvider attribute="class" defaultTheme="dark">
-        <>
-          <Container>
-            <Header />
-            <Main />
-          </Container>
-        </>
-      </NextThemesProvider>
-    </NextUIProvider>
+    <>
+      <Header isDark={isDark} onThemeChange={setIsDark} />
+      <Main />
+    </>
   );
 }
 

@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "version": "1.2.2",
+  "version": "1.3.0",
   "name": "Tubefixer - Layout & Grid for YouTube",
   "description": "A browser extension for customizing the videos per row and to fix big thumbnail issue.",
   "permissions": [

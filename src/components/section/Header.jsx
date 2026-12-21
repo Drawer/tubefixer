@@ -1,26 +1,20 @@
-import { Navbar, NavbarBrand, NavbarContent } from "@nextui-org/react";
-import ExtensionSetting from "./ExtensionSetting";
 import Logo from "../icon/Logo";
+import ExtensionSetting from "./ExtensionSetting";
 
-function Header() {
+function Header({ isDark, onThemeChange }) {
   return (
-    <Navbar className="dark:bg-content2">
-      <NavbarBrand className="gap-2">
-        <a
-          href="https://github.com/Drawer/tubefixer"
-          target="_blank"
-          className="flex items-center gap-2"
-        >
-          <h4>
-            <Logo />
-          </h4>
-          <p className="select-none text-lg font-semibold">Tubefixer</p>
-        </a>
-      </NavbarBrand>
-      <NavbarContent justify="end">
-        <ExtensionSetting />
-      </NavbarContent>
-    </Navbar>
+    <header>
+      <a
+        className="brand"
+        href="https://github.com/Drawer/tubefixer"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <Logo />
+        Tubefixer
+      </a>
+      <ExtensionSetting isDark={isDark} onThemeChange={onThemeChange} />
+    </header>
   );
 }
 
