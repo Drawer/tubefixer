@@ -3,9 +3,16 @@
   "version": "1.2.2",
   "name": "Tubefixer (dev)",
   "description": "Development build of Tubefixer.",
-  "permissions": ["storage", "scripting"],
-  "host_permissions": ["https://www.youtube.com/*"],
-  "background": { "service_worker": "src/background/background.js" },
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/background.js"
+  },
   "action": {
     "default_title": "Tubefixer (dev)",
     "default_icon": "public/images/tubefixer-32.png",
@@ -21,15 +28,12 @@
   "content_scripts": [
     {
       "run_at": "document_start",
-      "matches": ["https://www.youtube.com/*"],
-      "js": ["src/content-scripts/main.js"]
-    }
-  ],
-  "web_accessible_resources": [
-    {
-      "matches": ["<all_urls>"],
-      "resources": ["**/*", "*"],
-      "use_dynamic_url": true
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "src/content-scripts/main.js"
+      ]
     }
   ]
 }

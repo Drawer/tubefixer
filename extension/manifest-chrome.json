@@ -3,9 +3,16 @@
   "version": "1.2.2",
   "name": "Tubefixer - Layout & Grid for YouTube",
   "description": "A browser extension for customizing the videos per row and to fix big thumbnail issue",
-  "host_permissions": ["https://www.youtube.com/*"],
-  "permissions": ["storage", "scripting"],
-  "background": { "service_worker": "background.js" },
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
     "default_title": "Tubefixer",
     "default_icon": "images/tubefixer-32.png",
@@ -21,15 +28,12 @@
   "content_scripts": [
     {
       "run_at": "document_start",
-      "matches": ["https://www.youtube.com/*"],
-      "js": ["content_script.js"]
-    }
-  ],
-  "web_accessible_resources": [
-    {
-      "matches": ["https://www.youtube.com/*"],
-      "resources": ["**/*", "*"],
-      "use_dynamic_url": true
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content_script.js"
+      ]
     }
   ]
 }
