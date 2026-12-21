@@ -1,5 +1,8 @@
 ## Tubefixer (formerly YouTube Row Fixer)
 
+### v1.2.2
+- "Fix suggested videos layout" is now enabled by default (your own choice is kept if you changed it before).
+
 ### v1.2.1
 - Fixed: the open YouTube tabs are now reloaded automatically after installing or updating the extension, so no manual refresh is needed.
 - Fixed: turning the extension on or off now takes effect right away (the open YouTube tabs are reloaded).

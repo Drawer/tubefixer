@@ -54,5 +54,5 @@ export const defaultSetting = {
   [KeyChannelPageVideoPerRow]: 5,
   [KeyChannelPageShelfItemPerRow]: 8,
 
-  [KeyFixSuggestedVideos]: false,
+  [KeyFixSuggestedVideos]: true,
 };
