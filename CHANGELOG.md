@@ -1,5 +1,8 @@
 ## Tubefixer (formerly YouTube Row Fixer)
 
+### v1.3.1
+- Fixed: after visiting a channel page, the home page could use the channel page number of videos per row.
+
 ### v1.3.0
 - The settings popup is rebuilt without UI libraries: same look, much smaller.
 - The extension no longer exposes its files to web pages.
