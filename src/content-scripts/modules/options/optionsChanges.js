@@ -13,7 +13,7 @@ import { optionHideChannelProfile } from "./hideChannelProfile";
 import { optionHideShort } from "./hideShort";
 import { optionShortsPerRow } from "./shortsPerRow";
 import { optionSkeletonPerRow } from "./skeletonPerRow";
-import { optionWideChannelLayout } from "./wideChannleLayout";
+import { optionWideChannelLayout } from "./wideChannelLayout";
 
 export const injectAllChanges = (data) => {
   optionHideChannelProfile(data[KeyHideChannelProfile]);

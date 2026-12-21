@@ -6,14 +6,6 @@ nav header {
   @apply !p-3;
 }
 
-/* #main {
-  scrollbar-width: none;
-}
-
-#main::-webkit-scrollbar {
-  display: none;
-} */
-
 ::-webkit-scrollbar {
   width: 8px;
   height: 4px;

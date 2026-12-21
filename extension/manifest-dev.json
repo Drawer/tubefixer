@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
   "version": "1.2.2",
-  "name": "`Next.js & CRXJS Chrome Extension",
-  "description": "A chrome extension boilerplate using Next.js for building products and CRXJS for development.  ",
+  "name": "Tubefixer (dev)",
+  "description": "Development build of Tubefixer.",
   "permissions": ["storage", "scripting"],
   "host_permissions": ["https://www.youtube.com/*"],
   "background": { "service_worker": "src/background/background.js" },
   "action": {
-    "default_title": "Next.js & CRXJS Chrome Extension",
+    "default_title": "Tubefixer (dev)",
     "default_icon": "public/images/tubefixer-32.png",
     "default_popup": "index.html"
   },

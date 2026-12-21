@@ -1,13 +1,11 @@
-# Privacy Policy
+# Security Policy
 
-Your privacy is important to us. This Privacy Policy outlines how Tubefixer handles your personal information.
+## Supported versions
 
-## Information Collection and Usage
+Only the latest release of Tubefixer receives security fixes.
 
-Tubefixer does not store or collect any personal information. All user preferences, settings, or data are stored locally on the user's device in local storage.
+## Reporting a vulnerability
 
-## Contact Information
+Please do not post the details in a public issue. Open an [issue](https://github.com/Drawer/tubefixer/issues) that only says you found a security problem, and we will arrange a private way to share it.
 
-If you have any questions or concerns regarding the privacy policy, please open an issue at https://github.com/Drawer/tubefixer/issues.
-
-We are committed to protecting your privacy and ensuring a safe and secure experience while using Tubefixer. Thank you for your trust and support.
+For how Tubefixer handles data, see the [privacy policy](./PRIVACY.md).

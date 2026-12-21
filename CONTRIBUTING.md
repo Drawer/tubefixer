@@ -24,21 +24,13 @@ To start development, run:
 $ npm run dev
 ```
 
-Alternatively, you can click the "Run" button at the bottom left corner of your VS Code.
-
-![](https://i.imgur.com/2wAhMfn.png)
-
 ## Building
 
 To build the project, use:
 
 ```bash
-$ npm run test && npm run build
+$ npm run build
 ```
-
-Alternatively, you can click the "Run" button at the bottom left corner of your VS Code.
-
-![](https://i.imgur.com/2wAhMfn.png)
 
 ## Loading Extension
 

@@ -9,8 +9,5 @@ export const addStyle = (id, css) => {
   style.className = "RFYT";
   style.textContent = css;
 
-  if (document.head) {
-    document.head.append(style);
-  }
   document.documentElement.append(style);
 };

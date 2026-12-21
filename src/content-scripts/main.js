@@ -1,20 +1,13 @@
-import { getAllStorage, getStorage } from "./modules/utils/storage";
-import {
-  KeyExtensionStatus,
-  KeyShelfItemPerRow,
-  settingKey,
-} from "../data/storage-key";
+import { getAllStorage, getStorage } from "../utils/browserStorage";
+import { KeyExtensionStatus, settingKey } from "../data/storage-key";
 import { injectAllChanges } from "./modules/options/optionsChanges";
 import { optionPostsPerRow } from "./modules/options/postsPerRow";
-import { optionShortsPerRow } from "./modules/options/shortsPerRow";
-// import message from "../data/message";
-// import { sendMessage } from "./modules/utils/sendMessage";
 
 let allData;
 
 chrome.storage.onChanged.addListener(async (changes) => {
+  // the background script reloads the tabs when the extension is toggled
   if (changes[KeyExtensionStatus]) {
-    // window.location.reload();
     return;
   }
 
@@ -32,12 +25,6 @@ const main = async () => {
 
   // will return if the extension is disabled
   if (!extensionStatus) {
-    // try {
-    //   const response = await sendMessage({ cmd: message.extensionStatus });
-    //   console.log(response)
-    // } catch (error) {
-    //   console.log(error);
-    // }
     return;
   }
 
@@ -45,14 +32,6 @@ const main = async () => {
 
   injectAllChanges(allData);
   optionPostsPerRow();
-  // try {
-  //   console.log("send");
-  //   const response = await sendMessage({ cmd: message.injected });
-  //   console.log(response);
-  //   console.log(response);
-  // } catch (error) {
-  //   console.log(error);
-  // }
 };
 
 main();

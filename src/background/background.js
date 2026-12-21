@@ -1,4 +1,3 @@
-import message from "../data/message";
 import { scriptContentScript, scriptInjectScript } from "../data/scriptId";
 import { KeyExtensionStatus } from "../data/storage-key";
 import { getStorage } from "../utils/browserStorage";
@@ -89,43 +88,3 @@ chrome.storage.onChanged.addListener(async (changes) => {
 
 // Restore the persisted enabled/disabled state when the service worker starts.
 updateRegisteredScripts();
-
-// chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-//   const messageHandler = async () => {
-//     if (request.cmd === message.injected) {
-//       const matchingScripts = await getRegisteredScripts();
-
-//       if (matchingScripts) {
-//         sendResponse({ status: "❌ Already injected" });
-//         return;
-//       }
-
-//       await injectScript({
-//         id: scriptContentScript,
-//         files: ["inject/bridge.js"],
-//       });
-//       await injectScript({
-//         id: scriptInjectScript,
-//         world: "MAIN",
-//         files: ["inject/lib/ytZara.js", "inject/inject_script.js"],
-//       });
-
-//       sendResponse({ status: "Scripts injected" });
-//     } else if (request.cmd === message.extensionStatus) {
-//       const matchingScripts = await getRegisteredScripts();
-
-//       if (matchingScripts) {
-//         await unregisterScripts(allScriptIds);
-//         sendResponse({ status: "✅ Uninject scripts" });
-//         return;
-//       }
-
-//       sendResponse({ status: "❌ Already uninject" });
-//     }
-//   };
-//   messageHandler();
-
-//   // https://stackoverflow.com/questions/44056271/chrome-runtime-onmessage-response-with-async-await
-//   // The `return true`; statement did the trick. It tells Chrome that you want to send a response asynchronously.
-//   return true;
-// });
