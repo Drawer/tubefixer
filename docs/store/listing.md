@@ -46,7 +46,7 @@ Tubefixer lets users customise the layout of YouTube pages, such as the number o
 Tick **none** of the data-collection boxes. Tick all three certifications (no selling data, no use unrelated to the single purpose, no creditworthiness use).
 
 ## Privacy policy URL
-https://github.com/Drawer/tubefixer/blob/maintained/PRIVACY.md
+https://github.com/Drawer/tubefixer/blob/main/PRIVACY.md
 
 ## Website / support URL
 https://github.com/Drawer/tubefixer
