@@ -1,62 +1,80 @@
 <div align="center">
 
+<img src="public/images/tubefixer-128.png" width="96" height="96" alt="Tubefixer icon">
+
 # Tubefixer
 
-A browser extension that lets you customize the number of videos, posts, and shorts displayed per row on YouTube.
+**Your YouTube, your grid.**<br>
+Decide how many videos fit on a row, hide what you don't want and get normal-sized thumbnails back.
 
-> **This is a maintained fork** of [sapondanaisriwan/youtube-row-fixer](https://github.com/sapondanaisriwan/youtube-row-fixer), which has been inactive since April 2026. It includes the fix for the large suggested videos on the watch page ([#94](https://github.com/sapondanaisriwan/youtube-row-fixer/issues/94)) and the fix for the intermittent YouTube startup crash ([#97](https://github.com/sapondanaisriwan/youtube-row-fixer/pull/97)). All credit for the original extension goes to its author.
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/helmpegbghdhgmhmeadlffgdophdoclc?label=Chrome%20Web%20Store&color=6366f1)](https://chromewebstore.google.com/detail/tubefixer-layout-grid-for/helmpegbghdhgmhmeadlffgdophdoclc)
+[![Latest release](https://img.shields.io/github/v/release/Drawer/tubefixer?color=6366f1)](https://github.com/Drawer/tubefixer/releases/latest)
+[![MIT License](https://img.shields.io/badge/license-MIT-6366f1)](./LICENSE)
 
-[![Star][star-badge]][star]
-[![Forks][fork-badge]][members]
-[![MIT License][mit-badge]](./LICENSE)
+[**Install for Chrome, Edge and Brave**](https://chromewebstore.google.com/detail/tubefixer-layout-grid-for/helmpegbghdhgmhmeadlffgdophdoclc)
+&nbsp;·&nbsp; [Report a bug](https://github.com/Drawer/tubefixer/issues)
+&nbsp;·&nbsp; [Changelog](./CHANGELOG.md)
 
 </div>
 
-[star]: https://github.com/Drawer/tubefixer/stargazers
-[members]: https://github.com/Drawer/tubefixer/network/members
-[star-badge]: https://img.shields.io/github/stars/Drawer/tubefixer
-[fork-badge]: https://img.shields.io/github/forks/Drawer/tubefixer?style=flat-square
-[mit-badge]: https://img.shields.io/badge/License-MIT-green.svg
+![YouTube home page with Tubefixer](docs/store/screenshots/2-home-after.png)
 
-## 📑 Table of Contents
+## What it does
 
-- [📷 Screenshots](#-screenshots)
-- [⬇️ Installation](#️-installation)
-- [🧑‍💻 Contributing](#-contributing)
-- [©️ Credit](#️-credit)
-- [©️ License](#️-license)
+| Page | You control |
+| :--- | :--- |
+| **Home** | Videos, posts and Shorts per row · hide Shorts · hide channel pictures · show full titles · adjust the grid automatically when the window is resized |
+| **Watch** | Smaller suggested videos next to the player, with the menu button back in place |
+| **Channel** | Videos and Shorts per row · wide layout |
 
-## 📷 Screenshots
+Everything is set from the toolbar popup, in a light or dark theme.
 
-| **Before** | **After** |
-| :--------: | :-------: |
-| ![Home page before](docs/store/screenshots/1-home-before.png) | ![Home page after](docs/store/screenshots/2-home-after.png) |
-| ![Watch page before](docs/store/screenshots/3-watch-before.png) | ![Watch page after](docs/store/screenshots/4-watch-after.png) |
+## Before and after
 
-![Settings popup](docs/store/screenshots/5-settings.png)
+| YouTube by default | With Tubefixer |
+| :---: | :---: |
+| ![Home page by default](docs/store/screenshots/1-home-before.png) | ![Home page with Tubefixer](docs/store/screenshots/2-home-after.png) |
+| ![Watch page by default](docs/store/screenshots/3-watch-before.png) | ![Watch page with Tubefixer](docs/store/screenshots/4-watch-after.png) |
 
-## ✨ Installation
+<details>
+<summary><b>The settings popup</b></summary>
+<br>
 
-**[Install Tubefixer from the Chrome Web Store](https://chromewebstore.google.com/detail/tubefixer-layout-grid-for/helmpegbghdhgmhmeadlffgdophdoclc)** (Chrome, Edge, Brave).
+![Tubefixer settings popup](docs/store/screenshots/5-settings.png)
 
-Firefox Add-ons is not available yet. To install manually instead:
+</details>
 
-1. Download the latest zip from the [Releases](https://github.com/Drawer/tubefixer/releases) page and unzip it.
-2. Open `chrome://extensions` and enable **Developer mode**.
+## Privacy
+
+Tubefixer collects nothing: no analytics, no tracking, no network requests. It runs only on `youtube.com` and your settings stay in your browser. Read the full [privacy policy](./PRIVACY.md).
+
+## Install manually
+
+The [Chrome Web Store](https://chromewebstore.google.com/detail/tubefixer-layout-grid-for/helmpegbghdhgmhmeadlffgdophdoclc) is the easiest way and keeps you up to date. To load a release yourself:
+
+1. Download the zip from the [latest release](https://github.com/Drawer/tubefixer/releases/latest) and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and select the unzipped folder.
 
-Or build it yourself, see [CONTRIBUTING](./CONTRIBUTING.md).
+Firefox Add-ons is not available yet.
 
-## 🧑‍💻 Contributing
+## Build from source
 
-Any contribution is greatly appreciated, please take a look at [CONTRIBUTING](./CONTRIBUTING.md).
+```bash
+git clone https://github.com/Drawer/tubefixer.git
+cd tubefixer
+npm ci
+npm run build
+```
 
-## ©️ Credit
+Load the `build/` folder as an unpacked extension. See [CONTRIBUTING](./CONTRIBUTING.md) for the development setup. Issues and pull requests are welcome.
 
-- [@sapondanaisriwan](https://github.com/sapondanaisriwan) (original author of YouTube Row Fixer, the project this is based on)
-- [@mospira](https://github.com/mospira) (startup crash fix)
-- [@cyfung1031](https://github.com/cyfung1031) (ytZara library and for helping me create this project)
+## Origin
 
-## ©️ License
+Tubefixer started as a continuation of [YouTube Row Fixer](https://github.com/sapondanaisriwan/youtube-row-fixer) by [@sapondanaisriwan](https://github.com/sapondanaisriwan) and is now developed independently.
 
-Code released under the [MIT](./LICENSE) license.
+## License
+
+[MIT](./LICENSE)
+
+<sub>Tubefixer is not affiliated with or endorsed by YouTube or Google. YouTube is a trademark of Google LLC.</sub>
