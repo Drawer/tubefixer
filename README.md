@@ -37,7 +37,9 @@ A browser extension that lets you customize the number of videos, posts, and sho
 
 ## ✨ Installation
 
-The extension is not in the Chrome Web Store or Firefox Add-ons yet. Install it manually:
+**[Install Tubefixer from the Chrome Web Store](https://chromewebstore.google.com/detail/tubefixer-layout-grid-for/helmpegbghdhgmhmeadlffgdophdoclc)** (Chrome, Edge, Brave).
+
+Firefox Add-ons is not available yet. To install manually instead:
 
 1. Download the latest zip from the [Releases](https://github.com/Drawer/tubefixer/releases) page and unzip it.
 2. Open `chrome://extensions` and enable **Developer mode**.
