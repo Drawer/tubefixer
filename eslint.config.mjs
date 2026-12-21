@@ -15,5 +15,5 @@ export default [
     },
     rules: reactHooks.configs.recommended.rules,
   },
-  { files: ["utils/**/*.mjs"], languageOptions: { globals: globals.node } },
+  { files: ["utils/**/*.mjs", "tests/**/*.mjs"], languageOptions: { globals: globals.node } },
 ];

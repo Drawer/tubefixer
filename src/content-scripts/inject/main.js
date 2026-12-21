@@ -1,296 +1,184 @@
+// Runs in the page itself, to change how YouTube's video grid counts columns.
 import { eventGetRowFixerData, eventSendRowFixerData } from "../../data/event";
 import port from "../modules/utils/port";
 
-const settings = {};
-const oldSettings = {};
-let resolveSettingsReady;
-const settingsReady = new Promise((resolve) => {
-  resolveSettingsReady = resolve;
+// with "auto-adjust" on, windows up to this width get a fixed layout
+const smallLayouts = [
+  { maxWidth: 640, videos: 2, posts: 2, shorts: 3 },
+  { maxWidth: 768, videos: 3, posts: 3, shorts: 4 },
+  { maxWidth: 1000, videos: 4, posts: 4, shorts: 5 },
+];
+
+const toLayout = (videos, posts, shorts) => ({
+  elementsPerRow: videos,
+  postsPerRow: posts,
+  slimItemsPerRow: shorts,
+  gameCardsPerRow: shorts,
 });
 
-const resolution = {
-  lg: 1000,
-  md: 768,
-  sm: 640,
-};
+let settings; // as chosen in the popup, never changed here
+let layout; // what the grid uses at the moment
+let useYouTubeSections = true; // leave YouTube's own section sizes alone
 
-// Event handler function to handle the received data event
-const handleDataEvent = (obj) => {
-  let data;
-  try {
-    ({ data } = JSON.parse(obj.detail));
-  } catch {
+const chosenLayout = (isChannelPage) =>
+  isChannelPage
+    ? toLayout(
+        settings.channelPageVideoPerRow,
+        settings.postPerRow,
+        settings.channelPageShelfItemPerRow
+      )
+    : toLayout(
+        settings.videoPerRow,
+        settings.postPerRow,
+        settings.shelfItemPerRow
+      );
+
+const updateLayout = (grid) => {
+  if (!settings.dynamicVideoPerRow) {
+    layout = chosenLayout(grid.isChannelPage);
+    useYouTubeSections = false;
     return;
   }
 
-  const numericSettings = [
+  useYouTubeSections = true;
+  const width = grid.hostElement.clientWidth;
+  if (width <= 0) return; // hidden grid, keep the last layout
+
+  const small = smallLayouts.find(({ maxWidth }) => width <= maxWidth);
+  if (small) {
+    layout = toLayout(small.videos, small.posts, small.shorts);
+  } else {
+    layout = chosenLayout(grid.isChannelPage);
+    useYouTubeSections = false;
+  }
+};
+
+// sets the CSS variables of the grids that are already on the page
+const restyleGrids = () => {
+  document.querySelectorAll("ytd-rich-grid-renderer").forEach((grid) => {
+    const chosen = chosenLayout(grid.isChannelPage);
+    const variables = {
+      "items-per-row": chosen.elementsPerRow,
+      "slim-items-per-row": chosen.slimItemsPerRow,
+      ...(!grid.isChannelPage && {
+        "mini-game-cards-per-row": chosen.elementsPerRow,
+        "posts-per-row": chosen.postsPerRow,
+        "game-cards-per-row": chosen.gameCardsPerRow,
+      }),
+    };
+    for (const [name, value] of Object.entries(variables)) {
+      grid.style.setProperty(`--ytd-rich-grid-${name}`, value);
+    }
+  });
+};
+
+const isValid = (data) =>
+  data &&
+  [
     "videoPerRow",
     "postPerRow",
     "shelfItemPerRow",
     "channelPageVideoPerRow",
     "channelPageShelfItemPerRow",
-  ];
+  ].every((key) => data[key] > 0);
+
+const settingsReady = new Promise((resolve) => {
+  port.listen(eventSendRowFixerData, ({ detail }) => {
+    const { data } = JSON.parse(detail);
+    if (!isValid(data)) return;
+
+    settings = data;
+    layout = chosenLayout(false);
+    restyleGrids();
+    // let YouTube recalculate its grid, so the change shows right away
+    window.dispatchEvent(new Event("resize"));
+    resolve();
+  });
+});
+
+const requestSettings = () =>
+  port.callEvent({ name: eventGetRowFixerData, detail: {} });
+
+const waitForElement = (selector) =>
+  new Promise((resolve) => {
+    const observer = new MutationObserver(() => check());
+    const check = () => {
+      if (!document.querySelector(selector)) return;
+      observer.disconnect();
+      resolve();
+    };
+    observer.observe(document, { subtree: true, childList: true });
+    check();
+  });
+
+const patchGrid = (proto) => {
+  const patched = Symbol.for("youtube-row-fixer.rich-grid-patch");
+  const {
+    calcElementsPerRow,
+    calcMaxSlimElementsPerRow,
+    refreshGridLayout,
+  } = proto;
+
   if (
-    !data ||
-    numericSettings.some((key) => !Number.isFinite(data[key]) || data[key] <= 0)
+    proto[patched] ||
+    typeof calcElementsPerRow !== "function" ||
+    typeof refreshGridLayout !== "function"
   ) {
     return;
   }
+  Object.defineProperty(proto, patched, { value: true });
 
-  settings.dynamicVideoPerRow = data.dynamicVideoPerRow;
-  settings.elementsPerRow = data.videoPerRow;
-  settings.postsPerRow = data.postPerRow;
-  settings.slimItemsPerRow = data.shelfItemPerRow;
-  settings.gameCardsPerRow = data.shelfItemPerRow;
+  // YouTube passes the width of an item: 194 is a Short, 310 "Breaking news"
+  proto.calcElementsPerRow = function (itemWidth) {
+    if (itemWidth === 194) return layout.slimItemsPerRow;
+    if (!useYouTubeSections || itemWidth === 310) return layout.elementsPerRow;
+    return calcElementsPerRow.apply(this, arguments);
+  };
 
-  // Channel page
-  settings.channelVideoPerRow = data.channelPageVideoPerRow;
-  settings.channelSlimItemsPerRow = data.channelPageShelfItemPerRow;
-
-  oldSettings.dynamicVideoPerRow = data.dynamicVideoPerRow;
-  oldSettings.elementsPerRow = data.videoPerRow;
-  oldSettings.postsPerRow = data.postPerRow;
-  oldSettings.slimItemsPerRow = data.shelfItemPerRow;
-  oldSettings.gameCardsPerRow = data.shelfItemPerRow;
-
-  // channel page
-  oldSettings.channelVideoPerRow = data.channelPageVideoPerRow;
-  oldSettings.channelSlimItemsPerRow = data.channelPageShelfItemPerRow;
-
-  resolveSettingsReady();
-  reflowLayout(data);
-
-  // Let YouTube recalculate its grid (also the "auto-adjust" breakpoints) so a
-  // changed setting is applied right away instead of at the next window resize.
-  window.dispatchEvent(new Event("resize"));
-};
-
-// Listen for the sendRowFixerData event and invoke handleDataEvent
-port.listen(eventSendRowFixerData, handleDataEvent);
-
-// Dispatch a custom event to get storage data
-port.callEvent({ name: eventGetRowFixerData, detail: {} });
-
-// responsive => true: apply to mobile
-// responsive => false: apply to desktop
-let responsive = true;
-const setSettings = (elements, posts, slimItems, isResponsive) => {
-  settings.elementsPerRow = elements;
-  settings.postsPerRow = posts;
-  settings.slimItemsPerRow = slimItems;
-  settings.gameCardsPerRow = slimItems;
-  responsive = isResponsive;
-};
-
-const reflowLayout = (data) => {
-  const grids = document.querySelectorAll("ytd-rich-grid-renderer");
-
-  if (!grids.length) {
-    return;
+  if (typeof calcMaxSlimElementsPerRow === "function") {
+    proto.calcMaxSlimElementsPerRow = function () {
+      if (!useYouTubeSections) return layout.slimItemsPerRow;
+      return calcMaxSlimElementsPerRow.apply(this, arguments);
+    };
   }
 
-  const {
-    channelVideoPerRow,
-    channelSlimItemsPerRow,
-    videoPerRow,
-    postPerRow,
-    shelfItemPerRow,
-  } = data;
+  proto.refreshGridLayout = function () {
+    updateLayout(this);
+    const names = Object.keys(layout);
 
-  grids.forEach((ele) => {
-    const setStyleProps = (props) => {
-      for (const [prop, value] of Object.entries(props)) {
-        ele.style.setProperty(prop, value);
-      }
-    };
-
-    if (ele.isChannelPage) {
-      setStyleProps({
-        "--ytd-rich-grid-items-per-row": channelVideoPerRow,
-        "--ytd-rich-grid-slim-items-per-row": channelSlimItemsPerRow,
-      });
-    } else {
-      setStyleProps({
-        "--ytd-rich-grid-items-per-row": videoPerRow,
-        "--ytd-rich-grid-mini-game-cards-per-row": videoPerRow,
-        "--ytd-rich-grid-posts-per-row": postPerRow,
-        "--ytd-rich-grid-slim-items-per-row": shelfItemPerRow,
-        "--ytd-rich-grid-game-cards-per-row": shelfItemPerRow,
+    // lock the values while YouTube computes, so it can't overwrite them
+    for (const name of names) {
+      Object.defineProperty(this, name, {
+        get: () => layout[name],
+        set() {},
+        configurable: true,
+        enumerable: true,
       });
     }
-  });
-};
 
-const observablePromise = (proc, timeoutPromise) => {
-  let promise = null;
-  return {
-    obtain() {
-      if (!promise) {
-        promise = new Promise((resolve) => {
-          let mo = null;
-          const f = () => {
-            let t = proc();
-            if (t) {
-              mo.disconnect();
-              mo.takeRecords();
-              mo = null;
-              resolve(t);
-            }
-          };
-          mo = new MutationObserver(f);
-          mo.observe(document, { subtree: true, childList: true });
-          f();
-          timeoutPromise &&
-            timeoutPromise.then(() => {
-              resolve(null);
-            });
-        });
+    try {
+      return refreshGridLayout.apply(this, arguments);
+    } finally {
+      // back to normal properties
+      for (const name of names) {
+        delete this[name];
+        this[name] = layout[name];
       }
-      return promise;
-    },
+    }
   };
 };
 
-(async () => {
-  await observablePromise(() => {
-    return document.querySelector("ytd-page-manager");
-  }).obtain();
-
-  // Retry after YouTube has initialized in case the bridge was not listening
-  // to the document_start request yet. Never patch with empty settings.
-  port.callEvent({ name: eventGetRowFixerData, detail: {} });
+const main = async () => {
+  requestSettings();
+  await waitForElement("ytd-page-manager");
+  // ask again in case the bridge was not listening yet at document_start
+  requestSettings();
   await settingsReady;
 
-  ytZara.ytProtoAsync("ytd-rich-grid-renderer").then((proto) => {
-    const patchKey = Symbol.for("youtube-row-fixer.rich-grid-patch");
-    if (proto[patchKey]) {
-      return;
-    }
-
-    const oldCalcElementsPerRow = proto.calcElementsPerRow;
-    const oldCalcMaxSlimElementsPerRow = proto.calcMaxSlimElementsPerRow;
-    const oldRefreshGridLayout = proto.refreshGridLayout;
-
-    if (
-      typeof oldCalcElementsPerRow !== "function" ||
-      typeof oldRefreshGridLayout !== "function"
-    ) {
-      return;
-    }
-
-    Object.defineProperty(proto, patchKey, {
-      value: true,
-      configurable: false,
-      enumerable: false,
-    });
-
-    proto.calcElementsPerRow = function (a) {
-      // fix for "Breaking news" section for a large resolution
-      if (!responsive) {
-        return a === 194 ? settings.slimItemsPerRow : settings.elementsPerRow;
-      }
-
-      // fix "Breaking news" section for a small resolution
-      if (a === 310) return settings.elementsPerRow;
-
-      // fix "Short reels" section for a small resolution
-      if (a === 194) return settings.slimItemsPerRow;
-
-      return oldCalcElementsPerRow.apply(this, arguments);
-    };
-
-    if (typeof oldCalcMaxSlimElementsPerRow === "function") {
-      proto.calcMaxSlimElementsPerRow = function () {
-        if (!responsive) return settings.slimItemsPerRow;
-        return oldCalcMaxSlimElementsPerRow.apply(this, arguments);
-      };
-    }
-
-    proto.refreshGridLayout = function () {
-      responsive = true;
-
-      const isChannelPage = this.isChannelPage;
-      const clientWidth = this.hostElement.clientWidth;
-
-      // break point for smaller resolution
-      if (settings.dynamicVideoPerRow) {
-        if (clientWidth > 0) {
-          if (clientWidth <= resolution.sm) {
-            setSettings(2, 2, 3, true);
-          } else if (clientWidth <= resolution.md) {
-            setSettings(3, 3, 4, true);
-          } else if (clientWidth <= resolution.lg) {
-            setSettings(4, 4, 5, true);
-          } else {
-            if (isChannelPage) {
-              setSettings(
-                oldSettings.channelVideoPerRow,
-                oldSettings.postsPerRow,
-                oldSettings.channelSlimItemsPerRow,
-                false
-              );
-            } else {
-              setSettings(
-                oldSettings.elementsPerRow,
-                oldSettings.postsPerRow,
-                oldSettings.slimItemsPerRow,
-                false
-              );
-            }
-          }
-        }
-      } else {
-        if (isChannelPage) {
-          setSettings(
-            settings.channelVideoPerRow,
-            settings.postsPerRow,
-            settings.channelSlimItemsPerRow,
-            false
-          );
-        } else {
-          setSettings(
-            settings.elementsPerRow,
-            settings.postsPerRow,
-            settings.slimItemsPerRow,
-            false
-          );
-        }
-      }
-
-      const props = [
-        "elementsPerRow",
-        "postsPerRow",
-        "slimItemsPerRow",
-        "gameCardsPerRow",
-      ];
-
-      props.forEach((prop) => {
-        Object.defineProperty(this, prop, {
-          get() {
-            return settings[prop];
-          },
-          // YouTube may not overwrite it during the refresh
-          set() {},
-          configurable: true,
-          enumerable: true,
-        });
-      });
-
-      try {
-        return oldRefreshGridLayout.apply(this, arguments);
-      } finally {
-        props.forEach((prop) => {
-          // remove constant properties
-          delete this[prop];
-
-          // set the values
-          this[prop] = settings[prop];
-        });
-      }
-    };
-  });
-
+  ytZara.ytProtoAsync("ytd-rich-grid-renderer").then(patchGrid);
   ytZara.ytProtoAsync("ytd-rich-shelf-renderer").then((proto) => {
     proto.refreshGridLayoutNew = function () {};
   });
-})();
+};
+
+main();

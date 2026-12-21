@@ -32,6 +32,14 @@ $ npm run build
 
 This checks the code with ESLint and writes the Chrome version to `build/`. `npm run zip` also creates the Chrome and Firefox zips in `zip/`.
 
+## Testing
+
+```bash
+$ npm test
+```
+
+This builds the extension and checks how many videos per row the grid script picks.
+
 ## Loading Extension
 
 #### Chrome / Edge
