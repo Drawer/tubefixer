@@ -18,6 +18,7 @@ export const KeyChannelPageWideLayout = "channelPageWideLayout";
 
 // Watch Page
 export const KeyFixSuggestedVideos = "fixSuggestedVideos";
+export const KeySidebarWidth = "sidebarWidth";
 
 export const settingKey = [
   KeyExtensionStatus,
@@ -36,6 +37,7 @@ export const settingKey = [
   KeyChannelPageWideLayout,
 
   KeyFixSuggestedVideos,
+  KeySidebarWidth,
 ];
 
 export const defaultSetting = {
@@ -55,4 +57,6 @@ export const defaultSetting = {
   [KeyChannelPageShelfItemPerRow]: 8,
 
   [KeyFixSuggestedVideos]: true,
+  // the width of the sidebar before YouTube let it grow
+  [KeySidebarWidth]: 402,
 };

@@ -1,18 +1,10 @@
-import { useState } from "react";
 import { useStorageState } from "../../hooks/useStorage";
 
+// saved while dragging, so the page changes along with the slider
 function SliderControl({ label, storageKey, maxValue, minValue = 1 }) {
-  const [saved, save] = useStorageState(storageKey);
-  // the value while dragging, saved when the slider is released
-  const [draft, setDraft] = useState(null);
+  const [value, save] = useStorageState(storageKey);
 
-  if (saved === undefined) return null;
-
-  const value = draft ?? saved;
-  const commit = () => {
-    if (draft !== null && draft !== saved) save(draft);
-    setDraft(null);
-  };
+  if (value === undefined) return null;
 
   return (
     <label className="row slider-row">
@@ -21,14 +13,12 @@ function SliderControl({ label, storageKey, maxValue, minValue = 1 }) {
       <input
         type="range"
         className="slider"
+        aria-label={label}
         min={minValue}
         max={maxValue}
         value={value}
         style={{ "--fill": (value - minValue) / (maxValue - minValue) }}
-        onChange={(event) => setDraft(Number(event.target.value))}
-        onPointerUp={commit}
-        onKeyUp={commit}
-        onBlur={commit}
+        onChange={(event) => save(Number(event.target.value))}
       />
     </label>
   );

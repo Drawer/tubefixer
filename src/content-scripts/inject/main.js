@@ -72,6 +72,27 @@ const restyleGrids = () => {
   });
 };
 
+// The Shorts shelf of the home and subscriptions page takes over the number of
+// videos per row, so give it the number of Shorts instead.
+const fixShortsShelves = () => {
+  document
+    .querySelectorAll("ytd-rich-shelf-renderer[is-shorts]")
+    .forEach((shelf) => {
+      const grid = shelf.closest("ytd-rich-grid-renderer");
+      const { slimItemsPerRow } = useYouTubeSections
+        ? layout
+        : chosenLayout(grid?.isChannelPage);
+
+      // the width of an item follows from this variable
+      shelf.style.setProperty("--ytd-rich-grid-items-per-row", slimItemsPerRow);
+      // and the number of items from this property
+      const element = shelf.polymerController || shelf;
+      if (element.elementsPerRow !== slimItemsPerRow) {
+        element.elementsPerRow = slimItemsPerRow;
+      }
+    });
+};
+
 const isValid = (data) =>
   data &&
   [
@@ -90,6 +111,7 @@ const settingsReady = new Promise((resolve) => {
     settings = data;
     layout = chosenLayout(false);
     restyleGrids();
+    fixShortsShelves();
     // let YouTube recalculate its grid, so the change shows right away
     window.dispatchEvent(new Event("resize"));
     resolve();
@@ -174,6 +196,14 @@ const main = async () => {
   // ask again in case the bridge was not listening yet at document_start
   requestSettings();
   await settingsReady;
+
+  // shelves are added while scrolling, and YouTube may reset their row size
+  new MutationObserver(fixShortsShelves).observe(document, {
+    subtree: true,
+    childList: true,
+    attributeFilter: ["elements-per-row"],
+  });
+  fixShortsShelves();
 
   ytZara.ytProtoAsync("ytd-rich-grid-renderer").then(patchGrid);
   ytZara.ytProtoAsync("ytd-rich-shelf-renderer").then((proto) => {

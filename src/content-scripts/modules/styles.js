@@ -8,6 +8,7 @@ import {
   KeyHideShort,
   KeyPostPerRow,
   KeyShelfItemPerRow,
+  KeySidebarWidth,
   KeyVideoPerRow,
 } from "../../data/storage-key";
 
@@ -87,8 +88,12 @@ const styles = {
       -webkit-line-clamp: unset;
     }
   `,
-  [KeyFixSuggestedVideos]: (on) =>
+  [KeyFixSuggestedVideos]: (on, settings) =>
     on && `
+    /* YouTube lets the sidebar grow with the window; cap it at the chosen width */
+    ytd-watch-flexy[is-two-columns_] #secondary.ytd-watch-flexy {
+      max-width: ${settings[KeySidebarWidth]}px !important;
+    }
     ytd-watch-next-secondary-results-renderer .ytLockupViewModelContentImage {
       width: 168px !important;
     }
@@ -146,7 +151,7 @@ export const applyStyles = (settings) => {
   for (const [key, getCss] of Object.entries(styles)) {
     document.getElementById(key)?.remove();
 
-    const css = getCss(settings[key]);
+    const css = getCss(settings[key], settings);
     if (!css) continue;
 
     const style = document.createElement("style");

@@ -15,7 +15,7 @@ const defaults = {
   channelPageShelfItemPerRow: 8,
 };
 
-async function load(overrides) {
+async function load(overrides, shelves = []) {
   let settings = { ...defaults, ...overrides };
   const window = new EventTarget();
   const send = () =>
@@ -39,7 +39,11 @@ async function load(overrides) {
     window,
     CustomEvent,
     Event,
-    document: { querySelector: () => ({}), querySelectorAll: () => [] },
+    document: {
+      querySelector: () => ({}),
+      querySelectorAll: (selector) =>
+      selector.includes("[is-shorts]") ? shelves : [],
+    },
     MutationObserver: class {
       observe() {}
       disconnect() {}
@@ -104,4 +108,19 @@ test("section sizes follow the settings on a wide window only", async () => {
   refresh("home", 600);
   assert.equal(grid(false, 600).calcElementsPerRow(310), 2);
   assert.equal(grid(false, 600).calcElementsPerRow(360), "youtube");
+});
+
+test("the Shorts shelf shows the chosen number of Shorts", async () => {
+  const style = {};
+  const shelf = {
+    elementsPerRow: 6,
+    closest: () => ({ isChannelPage: false }),
+    style: { setProperty: (name, value) => (style[name] = value) },
+  };
+  const { change } = await load({}, [shelf]);
+  assert.equal(shelf.elementsPerRow, 10);
+
+  change({ shelfItemPerRow: 4 });
+  assert.equal(shelf.elementsPerRow, 4);
+  assert.equal(style["--ytd-rich-grid-items-per-row"], 4);
 });

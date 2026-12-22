@@ -24,7 +24,7 @@ Decide how many videos fit on a row, hide what you don't want and get normal-siz
 | Page | You control |
 | :--- | :--- |
 | **Home** | Videos, posts and Shorts per row · hide Shorts · hide channel pictures · show full titles · adjust the grid automatically when the window is resized |
-| **Watch** | Smaller suggested videos next to the player, with the menu button back in place |
+| **Watch** | Smaller suggested videos next to the player, with the menu button back in place · maximum sidebar width |
 | **Channel** | Videos and Shorts per row · wide layout |
 
 Everything is set from the toolbar popup, in a light or dark theme.

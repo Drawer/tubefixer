@@ -11,6 +11,7 @@ import {
   KeyHideShort,
   KeyPostPerRow,
   KeyShelfItemPerRow,
+  KeySidebarWidth,
   KeyVideoPerRow,
 } from "../../data/storage-key";
 
@@ -60,13 +61,20 @@ function Main() {
         <div className="card">
           <SwitchControl
             label="Fix suggested videos layout"
-            description={"Restore thumbnail size and menu position in the sidebar"}
+            description={"Restore thumbnail size, menu position and width of the sidebar"}
             storageKey={KeyFixSuggestedVideos}
+          />
+          <SliderControl
+            label="Max sidebar width (px)"
+            storageKey={KeySidebarWidth}
+            minValue={300}
+            maxValue={700}
           />
         </div>
       </section>
       <section>
         <h2>Channel page</h2>
+        <p className="hint">Applies to the Videos and Shorts tabs</p>
         <div className="card">
           <SwitchControl
             label="Wide layout"

@@ -1,5 +1,12 @@
 ## Tubefixer (formerly YouTube Row Fixer)
 
+### v1.4.0
+- New: "Max sidebar width" on the watch page. The column with suggested videos is capped at the old width by default, also on wide screens ([original #94](https://github.com/sapondanaisriwan/youtube-row-fixer/issues/94)).
+- The sliders now change the page while you drag them.
+- Fixed: "Shorts per row" did nothing on the current YouTube home and subscriptions pages.
+- The popup now says which channel tabs the channel settings apply to.
+- Fixed: screen readers now announce the names of the sliders.
+
 ### v1.3.1
 - Fixed: after visiting a channel page, the home page could use the channel page number of videos per row.
 
