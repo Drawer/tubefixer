@@ -1,5 +1,8 @@
 ## Tubefixer (formerly YouTube Row Fixer)
 
+### Unreleased
+- Installing the extension no longer opens the GitHub page.
+
 ### v1.4.0
 - New: "Max sidebar width" on the watch page. The column with suggested videos is capped at the old width by default, also on wide screens ([original #94](https://github.com/sapondanaisriwan/youtube-row-fixer/issues/94)).
 - The sliders now change the page while you drag them.

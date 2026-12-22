@@ -19,12 +19,6 @@ const reloadYouTubeTabs = async () => {
 };
 
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
-  if (reason === "install") {
-    await chrome.tabs.create({
-      url: "https://github.com/Drawer/tubefixer",
-    });
-  }
-
   if (reason === "install" || reason === "update") {
     // Wait until the scripts are registered, then reload the open tabs.
     await updateRegisteredScripts();
